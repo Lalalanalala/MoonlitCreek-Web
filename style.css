@@ -1,0 +1,2380 @@
+:root {
+  color-scheme: light;
+  --paper: #fcfdfb;
+  --white: #ffffff;
+  --wash: #f2f7f4;
+  --warm-wash: #f9f6ef;
+  --heading: #23423b;
+  --ink: #2b3836;
+  --muted: #566865;
+  --teal: #346b5f;
+  --deep: #2d5a4f;
+  --rule: #dce7e1;
+  --strong-rule: #adc6ba;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --header-height: 5.125rem;
+}
+
+html[lang|="zh"] {
+  --serif: "Cormorant Garamond", "Songti SC", "STSong", "Noto Serif SC", "Noto Serif CJK SC", serif;
+  --sans: "Plus Jakarta Sans", "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-padding-top: calc(var(--header-height) + 1rem); }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1.015rem / 1.72 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-underline-offset: 0.19em; }
+button { font: inherit; color: inherit; }
+img { display: block; width: 100%; }
+figure { margin: 0; }
+p { margin: 0 0 0.95em; }
+p:last-child { margin-bottom: 0; }
+h1, h2, h3, h4 { margin: 0; }
+h1, h2, h3 { color: var(--heading); font-family: var(--serif); font-weight: 600; line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; }
+.invitation :is(h1, h2, h3) { color: #fff; }
+html[lang|="zh"] body { line-height: 1.76; }
+html[lang|="zh"] :is(h1, h2, h3) { line-height: 1.3; letter-spacing: 0.01em; }
+h1 { font-size: clamp(2.85rem, 5.4vw, 4.4rem); }
+h2 { font-size: clamp(2rem, 3.4vw, 2.85rem); }
+h3 { font-size: clamp(1.48rem, 2.4vw, 1.95rem); }
+h4 { line-height: 1.4; }
+html[lang|="zh"] h1 { font-size: clamp(2.35rem, 4.6vw, 3.55rem); }
+html[lang|="zh"] h2 { font-size: clamp(1.75rem, 3.05vw, 2.42rem); }
+html[lang|="zh"] h3 { font-size: clamp(1.32rem, 2.15vw, 1.7rem); }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #286e64; outline-offset: 4px; }
+main:focus { outline: none; }
+
+.container { width: min(100% - 4rem, 73.75rem); margin-inline: auto; }
+.section { padding-block: clamp(2.9rem, 6vw, 5rem); }
+.section-wash { background: var(--wash); }
+.section-heading { margin-bottom: 1.65rem; }
+.heading-row { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.65rem 1.4rem; }
+.split { display: grid; grid-template-columns: minmax(0, 0.34fr) minmax(0, 0.66fr); gap: clamp(1.25rem, 4.2vw, 3.4rem); align-items: start; }
+.reading { max-width: 46rem; }
+.reading .text-link { display: inline-block; margin-top: 0.25rem; }
+.lede { color: var(--ink); font-size: clamp(1.02rem, 1.45vw, 1.12rem); }
+.intro-width { max-width: 42rem; }
+.text-link { color: var(--teal); font-weight: 700; }
+.text-link:hover { text-decoration-thickness: 2px; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; }
+.btn {
+  display: inline-flex;
+  min-height: 2.85rem;
+  padding: 0.58rem 1rem;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: 0.24rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  text-decoration: none;
+}
+.btn-primary,
+.site-nav .nav-cta,
+.invitation .btn-primary {
+  background: #2b7a88;
+  color: #faf8f4;
+  border-color: #246975;
+  font-weight: 600;
+  box-shadow: 0 2px 6px rgba(43, 40, 37, 0.10);
+}
+.btn-primary:hover,
+.site-nav .nav-cta:hover,
+.invitation .btn-primary:hover {
+  background: #21626e;
+  border-color: #1a505a;
+  color: #fdfcfa;
+  box-shadow: 0 4px 12px rgba(33, 98, 110, 0.20);
+}
+.btn-outline { color: var(--heading); border-color: var(--strong-rule); background: #fdfcfa; }
+.btn-outline:hover { background: #e3eff0; border-color: #2b7a88; color: #21626e; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip-link { position: fixed; top: 0.75rem; left: 0.75rem; z-index: 10; background: var(--white); padding: 0.6rem 0.9rem; transform: translateY(-180%); }
+.skip-link:focus { transform: none; }
+.site-header { position: sticky; top: 0; z-index: 4; border-bottom: 1px solid var(--rule); background: rgba(250, 248, 244, 0.94); }
+.header-inner { min-height: var(--header-height); display: flex; align-items: center; justify-content: space-between; gap: 0.5rem 1.15rem; }
+.brand { display: inline-flex; align-items: center; gap: 0.66rem; flex: none; color: var(--ink); font: 700 1.7rem / 0.9 var(--serif); text-decoration: none; letter-spacing: -0.018em; white-space: nowrap; }
+.brand-mark {
+  flex: none;
+  width: 2.55rem;
+  height: 2.55rem;
+  background: url("assets/poster-moon-mark.png?rev=36") center / contain no-repeat;
+}
+.brand-sub { display: block; margin-top: 0.38rem; font: 600 0.875rem / 1 var(--sans); letter-spacing: 0.03em; }
+.header-controls { order: 3; display: inline-flex; flex: none; align-items: center; gap: 0.5rem; margin-inline-start: 0; }
+.language-switch { display: flex; align-items: center; gap: 0.15rem; font-size: 0.88rem; white-space: nowrap; }
+.language-switch a, .language-switch [aria-current] {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2rem;
+  min-height: 2.75rem;
+  padding-inline: 0.25rem;
+  border-radius: 0.24rem;
+}
+.language-switch a { color: var(--teal); }
+.language-switch a:hover { background: var(--wash); }
+.language-switch [aria-current] { color: var(--ink); font-weight: 700; }
+.language-divider { color: var(--muted); }
+.site-nav { order: 2; margin-inline-start: auto; display: flex; align-items: center; gap: clamp(0.55rem, 1.15vw, 1.2rem); }
+.site-nav > a { position: relative; display: inline-flex; align-items: center; min-height: 2.75rem; font-size: 0.91rem; font-weight: 650; text-decoration: none; white-space: nowrap; }
+.site-nav > a:not(.btn):is(:hover, [aria-current="page"])::after { position: absolute; bottom: 0.3rem; inset-inline: 0; height: 2px; content: ""; background: var(--teal); }
+
+.home-hero { padding-block: clamp(2rem, 3.6vw, 3.2rem) 0; }
+.home-hero-copy { max-width: 58rem; margin-inline: auto; text-align: center; }
+.hero-eyebrow {
+  margin: 0 0 0.7rem;
+  color: var(--teal);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.035em;
+}
+.home-hero h1 {
+  max-width: 21ch;
+  margin-inline: auto;
+  font-size: clamp(2.65rem, 4.65vw, 3.95rem);
+  line-height: 1.07;
+}
+html[lang|="zh"] .home-hero h1 {
+  max-width: 22em;
+  font-size: clamp(1.92rem, 3.55vw, 2.8rem);
+  line-height: 1.36;
+}
+.home-hero h1 em { color: var(--teal); font-weight: 600; }
+html[lang|="zh"] .home-hero h1 em { font-style: normal; }
+.home-hero-lede { max-width: 40rem; margin: 0.95rem auto 0; }
+.hero-actions { justify-content: center; margin-top: 1.3rem; }
+.home-art {
+  max-width: 62rem;
+  margin: clamp(1.35rem, 2.7vw, 2.25rem) auto 0;
+  overflow: hidden;
+  border-radius: 0.35rem;
+  border: 1px solid var(--rule);
+}
+.home-art img {
+  height: auto;
+}
+@media (max-width: 680px) {
+  .hero-br { display: none; }
+}
+
+.therapist-portrait {
+  height: auto;
+  border-radius: 0.35rem;
+}
+.meet-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4.5rem);
+}
+.meet-intro .lede { max-width: 34rem; margin-top: 0.75rem; }
+.therapist-story { margin-top: clamp(2.2rem, 5vw, 3.75rem); padding-top: clamp(1.7rem, 4vw, 2.5rem); border-top: 1px solid var(--rule); }
+.therapist-story h3 { margin-bottom: 1.35rem; }
+.story-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.4rem, 5vw, 4.5rem); }
+.story-columns h4 { margin-bottom: 0.65rem; font: 600 clamp(1.4rem, 2.3vw, 1.7rem) / 1.25 var(--serif); }
+.therapist-story blockquote {
+  margin: 1.1rem 0;
+  padding-inline-start: 0.9rem;
+  border-inline-start: 2px solid var(--strong-rule);
+  color: var(--deep);
+  font: 600 clamp(1.3rem, 2.1vw, 1.7rem) / 1.3 var(--serif);
+}
+.therapist-credentials {
+  margin: 1rem 0 1.3rem;
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid var(--rule);
+}
+.therapist-credentials > div + div { margin-top: 0.65rem; }
+.therapist-credentials dt { font-weight: 700; text-wrap: balance; }
+.therapist-credentials dd { margin: 0; color: var(--muted); }
+
+.audience-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.35rem; }
+.audience-grid article { display: flex; flex-direction: column; align-items: start; padding-top: 1rem; border-top: 1px solid var(--strong-rule); }
+.audience-grid h3, .youth-note h3 { font-size: clamp(1.45rem, 2.35vw, 2rem); margin-bottom: 0.55rem; }
+.audience-grid p { margin-bottom: 0.6rem; }
+.audience-grid a, .youth-links a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.audience-grid a { margin-top: auto; }
+.youth-pathways {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: 1.8rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.35rem;
+  background: var(--rule);
+}
+.youth-note { padding: clamp(1rem, 3vw, 1.75rem); background: var(--paper); border-radius: inherit; }
+.youth-note p { margin-bottom: 0.5rem; }
+.youth-links { display: grid; justify-items: start; }
+
+.support-overview { max-width: 64rem; padding: 0; margin: 0; list-style: none; }
+.support-overview > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr);
+  align-items: start;
+  gap: 0.22rem 1.5rem;
+  padding-block: 1rem;
+  border-top: 1px solid var(--rule);
+}
+.support-overview > li:last-child { border-bottom: 1px solid var(--rule); }
+.support-row > h3 {
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: 0;
+  text-wrap: pretty;
+  margin-top: 0.12rem;
+}
+.support-details summary { align-items: start; font-weight: 400; }
+.support-details summary:hover { text-decoration: none; }
+.support-details summary:hover .support-toggle { text-decoration: underline; }
+.support-teaser { flex: 1; min-width: 0; }
+.support-teaser--paragraphs > span { display: block; }
+.support-teaser--paragraphs > span + span, .service-teaser + .service-teaser { margin-top: 0.65rem; }
+.support-toggle {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  gap: 0.48rem;
+  margin-top: -0.34rem;
+  padding-inline: 0.45rem;
+  color: var(--teal);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.support-details .service-copy { margin: 0.7rem 0 0; }
+
+.session-reading { max-width: min(100% - 4rem, 46rem); }
+.session-reading h2 { margin-bottom: 0.85rem; }
+.session-reading h3 { margin: 2.05rem 0 0.55rem; }
+.therapy-examples { margin: 0.3rem 0 0; padding-inline-start: 1.25rem; }
+.therapy-examples li + li { margin-top: 0.65rem; }
+.work-scene { margin: 1.4rem 0 0; }
+.work-scene img { width: min(100%, 27.5rem); height: auto; border: 1px solid var(--rule); border-radius: 0.35rem; }
+
+.page-intro { background: var(--wash); border-bottom: 1px solid var(--rule); padding-block: clamp(2.75rem, 5vw, 4.4rem); }
+.page-intro .lede { margin-top: 0.85rem; }
+.about-heading { font-size: clamp(3rem, 6vw, 4.8rem); margin-bottom: clamp(1.4rem, 3.3vw, 2.5rem); }
+.about-intro { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 33rem); align-items: center; gap: clamp(1.4rem, 5.5vw, 4.6rem); }
+.about-bio h2 { font-size: clamp(1.75rem, 3.3vw, 2.5rem); }
+.about-bio h2 span { display: inline-block; }
+.about-guides h3 { margin-bottom: 0.55rem; }
+.about-guides p + h3 { margin-top: 1.65rem; }
+.credential-card { padding: clamp(1.1rem, 3vw, 1.8rem); border: 1px solid var(--rule); border-radius: 0.35rem; background: var(--white); }
+.credential-card dl { margin: 0; }
+.credential-card dl > div + div { padding-top: 1rem; margin-top: 1rem; border-top: 1px solid var(--rule); }
+.credential-card dt { color: var(--ink); font-weight: 700; }
+.credential-card dd { color: var(--muted); margin: 0.15rem 0 0; }
+.credential-strip { border-bottom: 1px solid var(--rule); }
+.metrics { display: grid; grid-template-columns: 1fr 1fr; margin-block: 0; }
+.metrics > div { display: flex; align-items: center; flex-wrap: wrap; gap: 0.35rem 1.2rem; padding: 1rem 0.35rem; }
+.metrics > div + div { border-left: 1px solid var(--rule); padding-left: clamp(0.8rem, 5vw, 3.4rem); }
+.metrics dd { order: -1; margin: 0; color: var(--teal); font: 600 clamp(2.1rem, 4vw, 3.5rem) / 1 var(--serif); }
+.metrics dt { color: var(--muted); font-weight: 700; }
+.metric-detail { display: block; font-size: 0.9rem; font-weight: 400; }
+.training-list { padding: 0; margin: 0; list-style: none; }
+.training-list li { padding: 0.75rem 0; border-top: 1px solid var(--strong-rule); }
+.training-list li:last-child { border-bottom: 1px solid var(--strong-rule); }
+.training-list li strong { display: block; color: var(--heading); font-weight: 700; margin-bottom: 0.2rem; line-height: 1.42; }
+.training-list li > span { display: block; color: var(--muted); font-size: 0.92rem; line-height: 1.5; }
+.training-list li strong span, .training-list li > span span { display: inline; color: inherit; }
+.filter-bar { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.15rem; }
+.filter-bar button { min-height: 2.75rem; padding: 0.34rem 0.86rem; border: 1px solid var(--strong-rule); border-radius: 1.6rem; background: var(--white); font-size: 0.9rem; font-weight: 700; cursor: pointer; }
+.filter-bar button:hover { border-color: var(--teal); }
+.filter-bar button[aria-pressed="true"] { background: var(--deep); border-color: var(--deep); color: #fff; }
+.service-grid { max-width: 54rem; }
+.service-card { border-top: 1px solid var(--strong-rule); padding: 1.05rem 0 0.55rem; }
+.service-card:last-child { border-bottom: 1px solid var(--strong-rule); }
+.service-card h2 { font-size: clamp(1.65rem, 3vw, 2.35rem); margin-bottom: 0.4rem; }
+.service-teaser { color: var(--muted); margin-bottom: 0.2rem; }
+.service-details summary { color: var(--teal); }
+:is(.service-details, .support-details):not([open]) .when-open,
+:is(.service-details, .support-details)[open] .when-closed { display: none; }
+.service-copy { margin-bottom: 0.55rem; padding: 1rem 1.15rem; border-inline-start: 2px solid var(--strong-rule); background: var(--wash); }
+.service-copy p { max-width: 65ch; }
+.service-copy :is(h3, h4) { font: 700 1rem / 1.4 var(--sans); margin-bottom: 0.4rem; }
+.service-example strong { display: inline; font-weight: 700; color: var(--teal); }
+.service-subsection { margin-top: 1.15rem; padding-top: 0.95rem; border-top: 1px solid var(--rule); }
+.service-subsection h3 { font-size: 1.35rem; margin-bottom: 0.45rem; }
+.invitation {
+  text-align: center;
+  color: var(--ink);
+  background: linear-gradient(180deg, #e7f1ec 0%, #f5f8f4 100%);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+.invitation :is(h1, h2, h3) { color: var(--heading); }
+.invitation h2 { margin-bottom: 0.85rem; }
+.invitation p { max-width: 36rem; margin: 0 auto 1.25rem; color: var(--muted); }
+.invitation .actions { justify-content: center; }
+.invitation .btn-primary { background: #d5e8df; color: var(--heading); border-color: #abcbb9; }
+.invitation .btn-primary:hover { background: #c5ded3; border-color: #92b9a5; color: #19332d; }
+.invitation .btn-outline { color: var(--heading); border-color: var(--strong-rule); background: var(--white); }
+.invitation .btn-outline:hover { background: var(--moon-soft); border-color: var(--moon-border); color: var(--heading); }
+.invitation a:focus-visible { outline-color: var(--teal); }
+
+.start-intro { grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.7fr); align-items: center; }
+.start-intro .intro-subhead { margin-top: 0.7rem; font-size: clamp(1.85rem, 3.2vw, 2.75rem); }
+.start-intro .actions { margin-top: 1.15rem; }
+.page-links { display: grid; padding: 0.5rem 1.2rem; border: 1px solid var(--rule); border-radius: 0.35rem; background: var(--white); }
+.page-links a { display: flex; align-items: center; min-height: 3.1rem; }
+.page-links a + a { border-top: 1px solid var(--rule); }
+.appointment-flow { --branch-gap: clamp(1rem, 3vw, 2.1rem); }
+.common-step { position: relative; width: fit-content; margin: 0 auto; padding: 0.65rem 1.1rem; border-radius: 0.35rem; border: 1px solid var(--rule); background: var(--wash); font-weight: 700; text-align: center; }
+.appointment-branches { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--branch-gap); align-items: start; padding-top: 1.9rem; }
+.common-step::after, .appointment-branches::before, .path-card::before { position: absolute; background: var(--strong-rule); content: ""; }
+.common-step::after { left: 50%; top: 100%; width: 1px; height: 0.95rem; }
+.appointment-branches::before { top: 0.95rem; inset-inline: calc((100% - var(--branch-gap)) / 4); height: 1px; }
+.path-card { position: relative; border: 1px solid var(--rule); border-radius: 0.35rem; background: var(--white); }
+.path-card::before { left: 50%; bottom: 100%; width: 1px; height: 0.95rem; }
+.path-card:target { border-color: var(--teal); }
+.path-card h3 { display: flex; justify-content: space-between; align-items: center; gap: 0.35rem 0.7rem; flex-wrap: wrap; padding: 0.75rem 1rem; margin: 0; background: var(--wash); border-radius: 0.35rem 0.35rem 0 0; }
+.age-label { color: var(--muted); font: 700 0.875rem / 1.4 var(--sans); letter-spacing: 0; }
+.path-steps { margin: 0; padding: 0 1rem; list-style: none; }
+.path-steps li { padding-block: 0.9rem; }
+.path-steps li + li { border-top: 1px solid var(--rule); }
+.path-steps h4 { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0.15rem 0.75rem; }
+.path-steps h4 span { color: var(--teal); font-size: 0.9rem; }
+.path-steps p { margin-block: 0.48rem 0; }
+
+.fees-grid, .booking-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.6rem, 5vw, 4rem); }
+.fees-grid h2 { font-size: clamp(2.1rem, 3.6vw, 3rem); margin-bottom: 0.7rem; }
+.info-table { border-collapse: collapse; width: 100%; margin-block: 0.8rem 1rem; line-height: 1.4; }
+.info-table th, .info-table td { padding: 0.66rem 0.45rem; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.info-table tr > :first-child { padding-left: 0; }
+.info-table thead th { color: var(--muted); font-size: 0.9rem; }
+.info-table tbody th { font-weight: 550; }
+.info-table td:last-child { color: var(--teal); font-weight: 700; }
+.appointment-fees td { white-space: nowrap; }
+.insurance h3 { margin-bottom: 0.45rem; }
+.booking-grid { gap: 1.15rem; }
+.schedule, .prep-card { padding: clamp(1rem, 3vw, 1.75rem); border: 1px solid var(--rule); border-radius: 0.35rem; background: var(--white); }
+.schedule h2, .prep-card h2 { font-size: clamp(2.1rem, 3.4vw, 2.85rem); margin-bottom: 0.55rem; }
+.schedule .filter-bar { margin-bottom: 0.45rem; }
+.hours-list { margin: 0 0 1rem; }
+.hours-list > div { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0.2rem 0.7rem; padding: 0.55rem 0; border-bottom: 1px solid var(--rule); }
+.hours-list dt { font-weight: 700; }
+.hours-list dd { margin: 0; }
+.prep-card h3 { font-size: 1.75rem; margin-bottom: 0.4rem; }
+.email-options { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+.email-address { color: var(--deep); font-weight: 700; overflow-wrap: anywhere; }
+.booking-note { margin: 0.65rem 0 0; color: var(--muted); font-size: 0.94rem; }
+.booking-note:empty { margin: 0; }
+#contact:target { border-color: var(--teal); }
+.faq-list details { border-bottom: 1px solid var(--strong-rule); }
+.faq-list details:first-child { border-top: 1px solid var(--strong-rule); }
+.faq-list details p { margin-bottom: 1rem; }
+summary { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; min-height: 3.1rem; list-style: none; cursor: pointer; font-weight: 700; }
+summary::-webkit-details-marker { display: none; }
+summary:hover { text-decoration: underline; }
+.toggle-icon { position: relative; width: 0.85rem; height: 0.85rem; flex: 0 0 0.85rem; }
+.toggle-icon::before, .toggle-icon::after { position: absolute; top: 50%; right: 0; left: 0; height: 2px; background: currentColor; content: ""; transform: translateY(-50%); }
+.toggle-icon::after { transform: translateY(-50%) rotate(90deg); }
+details[open] .toggle-icon::after { display: none; }
+
+.urgent-section { padding-block: 2.25rem; }
+.urgent-section h2 { font-size: clamp(1.85rem, 3.2vw, 2.5rem); }
+.site-footer { padding-block: 2.5rem 1.2rem; border-top: 1px solid var(--rule); background: var(--wash); }
+.footer-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 1.25rem 3rem; }
+.footer-brand { margin-bottom: 0.85rem; }
+.footer-brand .brand-mark { width: 2.25rem; height: 2.25rem; }
+.site-footer p, .site-footer a:not(.brand) { font-size: 0.93rem; }
+.site-footer p { color: var(--muted); }
+.footer-links, .footer-contact { display: grid; gap: 0.32rem; align-content: start; }
+.footer-contact h2 { font: 700 1rem / 1.3 var(--sans); letter-spacing: 0; }
+.footer-contact a { overflow-wrap: anywhere; }
+.footer-note { margin-top: 1.2rem; padding-top: 0.8rem; border-top: 1px solid var(--rule); }
+
+@media (max-width: 1100px) {
+  :root { --header-height: auto; }
+  .header-inner {
+    flex-wrap: wrap;
+    padding-block: 0.65rem 0.5rem;
+    row-gap: 0.45rem;
+  }
+  .brand { font-size: 1.53rem; }
+  .brand-mark { width: 2.15rem; height: 2.15rem; }
+  .header-controls {
+    order: 2;
+    margin-inline-start: auto;
+  }
+  .site-nav {
+    order: 3;
+    flex-basis: 100%;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.25rem clamp(0.7rem, 2.2vw, 1.25rem);
+    padding: 0.35rem 0 0.1rem;
+    border-top: 1px solid var(--rule);
+  }
+  .site-nav .nav-cta {
+    margin-inline-start: auto;
+    min-height: 2.2rem;
+    padding: 0.32rem 0.78rem;
+    font-size: 0.86rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .site-nav .nav-cta {
+    margin-inline-start: 0;
+  }
+}
+
+@media (max-width: 935px) {
+  .container { width: calc(100% - 2rem); }
+}
+
+@media (max-width: 760px) {
+  .split, .fees-grid, .booking-grid { grid-template-columns: minmax(0, 1fr); }
+  .meet-intro, .story-columns, .about-intro { grid-template-columns: minmax(0, 1fr); }
+  .meet-intro { gap: 0; }
+  .meet-intro > div { display: contents; }
+  .meet-intro .therapist-portrait { margin-bottom: 0.65rem; }
+  .meet-intro .therapist-credentials, .meet-intro .actions { order: 1; }
+  .about-intro .therapist-portrait { width: min(100%, 20rem); }
+  .audience-grid, .youth-pathways { grid-template-columns: minmax(0, 1fr); }
+  .metrics dt { font-size: 0.9rem; }
+  .metrics > div { flex-direction: column; align-items: flex-start; }
+  .common-step { margin-inline: 0; }
+  .appointment-branches { grid-template-columns: minmax(0, 1fr); padding-top: 1rem; }
+  .common-step::after, .appointment-branches::before, .path-card::before { display: none; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .footer-grid > :first-child { grid-column: 1 / -1; }
+}
+
+@media (max-width: 520px) {
+  h1 { font-size: clamp(2.9rem, 11.6vw, 3.65rem); }
+  .home-hero h1 { font-size: clamp(2.45rem, 10.3vw, 3.45rem); }
+  .footer-grid { grid-template-columns: minmax(0, 1fr); }
+  .footer-grid > :first-child { grid-column: auto; }
+  .footer-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer-links a, .footer-contact a { display: inline-flex; align-items: center; min-height: 2rem; }
+  .info-table th, .info-table td { padding-inline: 0.3rem; }
+  .info-table { font-size: 0.94rem; }
+}
+
+@media (max-width: 600px) {
+  .support-overview > li { grid-template-columns: minmax(0, 1fr); }
+  .support-details summary { align-items: start; }
+  .support-toggle { margin-top: -0.35rem; padding-inline-end: 0; }
+  .session-reading { max-width: 46rem; }
+}
+
+@media (max-width: 365px) {
+  .header-inner { column-gap: 0.4rem; }
+  .header-inner .brand { gap: 0.42rem; font-size: 1.33rem; }
+  .header-inner .brand-mark { width: 1.9rem; height: 1.9rem; }
+  .header-inner .brand-sub { letter-spacing: 0; }
+  .header-controls { gap: 0.3rem; }
+  .language-switch a, .language-switch [aria-current] { min-width: 1.65rem; }
+}
+
+html[lang|="zh"] .about-heading { font-size: clamp(2.2rem, 4.3vw, 3.25rem); }
+html[lang|="zh"] .audience-grid h3,
+html[lang|="zh"] .youth-note h3 { font-size: clamp(1.26rem, 1.95vw, 1.56rem); }
+html[lang|="zh"] .service-card h2 { font-size: clamp(1.42rem, 2.4vw, 1.9rem); }
+html[lang|="zh"] .fees-grid h2,
+html[lang|="zh"] .schedule h2,
+html[lang|="zh"] .prep-card h2 { font-size: clamp(1.58rem, 2.6vw, 2.1rem); }
+@media (max-width: 520px) {
+  html[lang|="zh"] h1 { font-size: clamp(1.9rem, 8.2vw, 2.45rem); }
+  html[lang|="zh"] .home-hero h1 { font-size: clamp(1.68rem, 7.4vw, 2.15rem); }
+}
+
+/* Single-column centered literary layout for Why Moonlit Creek */
+.moonlit-essay {
+  max-width: min(100% - 2rem, 42rem);
+  margin-inline: auto;
+}
+.moonlit-essay-header {
+  margin-bottom: 1.85rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid var(--strong-rule);
+}
+.moonlit-essay-eyebrow {
+  margin: 0 0 0.45rem;
+  color: var(--teal);
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.moonlit-essay h3 {
+  margin: 2.15rem 0 0.65rem;
+  color: var(--deep);
+  font-size: clamp(1.38rem, 2.2vw, 1.72rem);
+}
+html[lang|="zh"] .moonlit-essay h3 {
+  font-size: clamp(1.18rem, 1.8vw, 1.42rem);
+}
+.moonlit-essay blockquote {
+  margin: 1.45rem 0;
+  padding: 0.2rem 0 0.2rem 1.05rem;
+  border-inline-start: 2px solid var(--teal);
+  color: var(--deep);
+  font: 600 clamp(1.25rem, 1.95vw, 1.54rem) / 1.4 var(--serif);
+}
+html[lang|="zh"] .moonlit-essay blockquote {
+  font-size: clamp(1.12rem, 1.7vw, 1.32rem);
+  line-height: 1.58;
+}
+.moonlit-essay .essay-closing {
+  margin-top: 1.5rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--rule);
+  color: var(--deep);
+  font-weight: 700;
+}
+
+
+/* 3-column clinical metrics & standalone Moonlit Creek story page */
+.metrics {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.metrics > div + div {
+  padding-left: clamp(0.75rem, 3vw, 2.2rem);
+}
+@media (max-width: 820px) {
+  .metrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .metrics > div + div {
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+    padding-left: 0.35rem;
+  }
+}
+.story-creek-figure {
+  max-width: min(100% - 2rem, 50rem);
+  margin: clamp(1.6rem, 3.5vw, 2.5rem) auto 0;
+  overflow: hidden;
+  border-radius: 0.35rem;
+  border: 1px solid var(--rule);
+}
+.story-creek-figure img {
+  height: auto;
+}
+
+/* Visual breaks, breathable card surfaces & effortless Get Started 1-2-3 steps */
+.glance-strip {
+  margin-top: clamp(1.5rem, 3vw, 2.3rem);
+  padding-block: 0.95rem;
+  border-block: 1px solid var(--rule);
+  background: var(--white);
+}
+.glance-items {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem 1.5rem;
+  list-style: none;
+  margin-block: 0;
+  margin-inline: auto;
+  max-width: 62rem;
+  padding: 0;
+}
+.glance-items li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 500;
+  text-align: center;
+}
+.glance-icon {
+  flex: none;
+  width: 1.15rem;
+  height: 1.15rem;
+  color: var(--teal);
+}
+@media (max-width: 780px) {
+  .glance-items {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.55rem;
+    width: fit-content;
+    max-width: calc(100% - 2rem);
+    margin-inline: auto;
+  }
+  .glance-items li {
+    justify-content: flex-start;
+    text-align: left;
+  }
+}
+
+/* Elevated white cards in Who I work with */
+.audience-grid article {
+  padding: 1.4rem 1.35rem 1.25rem;
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--strong-rule);
+  border-radius: 0.45rem;
+  background: var(--white);
+}
+.audience-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  margin-bottom: 0.7rem;
+  border-radius: 0.35rem;
+  background: var(--wash);
+  color: var(--teal);
+}
+.audience-badge svg {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+.youth-pathways {
+  background: transparent;
+  border: 0;
+  gap: 1.15rem;
+}
+.youth-note {
+  border: 1px solid var(--rule);
+  border-radius: 0.45rem;
+  background: var(--white);
+}
+
+/* Breathable white cards in Areas of practice */
+#areas:not(.invitation) {
+  background: linear-gradient(180deg, var(--paper) 0%, var(--wash) 100%);
+}
+.service-grid {
+  max-width: 56rem;
+  display: grid;
+  gap: 0.95rem;
+}
+.service-card,
+.service-card:last-child {
+  padding: 1.3rem 1.45rem 0.85rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.45rem;
+  background: var(--white);
+}
+
+/* Visual cards for examples on How I work */
+.therapy-examples {
+  list-style: none;
+  padding-inline-start: 0;
+  margin-top: 0.95rem;
+  display: grid;
+  gap: 0.8rem;
+}
+.therapy-examples li {
+  margin-top: 0 !important;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--rule);
+  border-inline-start: 3px solid var(--teal);
+  border-radius: 0.4rem;
+  background: var(--white);
+}
+.therapy-examples li strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--deep);
+}
+
+/* Chapter breathers in Why Moonlit Creek */
+.moonlit-essay h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 2.5rem 0 0.75rem;
+}
+.moonlit-essay h3::before {
+  content: "";
+  width: 1.25rem;
+  height: 2px;
+  background: var(--strong-rule);
+  flex: none;
+}
+.moonlit-essay blockquote {
+  padding: 1rem 1.2rem;
+  border-radius: 0 0.4rem 0.4rem 0;
+  background: var(--wash);
+}
+
+/* Effortless 01 -> 02 -> 03 Get Started cards */
+.start-eyebrow {
+  display: inline-block;
+  margin: 0 0 0.55rem;
+  padding: 0.24rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--strong-rule);
+  background: var(--white);
+  color: var(--teal);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+.start-safety-note {
+  margin-top: 0.95rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.easy-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.2rem;
+  align-items: stretch;
+}
+.step-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.4rem 1.35rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.45rem;
+  background: var(--white);
+}
+.step-card--primary {
+  border-color: var(--teal);
+  border-top-width: 3px;
+  background: linear-gradient(180deg, #f3faf8 0%, var(--white) 46%);
+}
+.step-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 0.65rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--rule);
+}
+.step-num {
+  color: var(--teal);
+  font: 600 2.3rem / 1 var(--serif);
+}
+.step-tag {
+  padding: 0.2rem 0.58rem;
+  border-radius: 999px;
+  background: var(--wash);
+  color: var(--deep);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.step-card--primary .step-tag {
+  background: var(--deep);
+  color: #fff;
+}
+.step-card h3 {
+  font-size: clamp(1.4rem, 2.2vw, 1.75rem);
+  margin-bottom: 0.55rem;
+}
+html[lang|="zh"] .step-card h3 {
+  font-size: clamp(1.22rem, 1.85vw, 1.45rem);
+}
+.step-splits {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 0.35rem;
+}
+.step-split-box {
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.35rem;
+  background: var(--paper);
+  font-size: 0.94rem;
+}
+.step-split-box:target {
+  border-color: var(--teal);
+  background: var(--wash);
+}
+.step-split-box strong {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  color: var(--ink);
+  margin-bottom: 0.2rem;
+}
+.step-split-box strong span {
+  color: var(--teal);
+  font-size: 0.85rem;
+}
+.step-more {
+  margin-top: 0.75rem;
+  padding-top: 0.55rem;
+  border-top: 1px dashed var(--rule);
+  font-size: 0.9rem;
+}
+.step-more summary {
+  min-height: 2.1rem;
+  color: var(--teal);
+  font-size: 0.9rem;
+}
+.step-more p {
+  margin-top: 0.45rem;
+  color: var(--muted);
+}
+@media (max-width: 860px) {
+  .easy-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Round 5: Scannable Homepage Focus Grid, About Pillars & Outdoor Life, How I Work Visual Breaks */
+.focus-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.15rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.focus-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.35rem 1.35rem 1.2rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.45rem;
+  background: var(--white);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.focus-card:hover {
+  border-color: var(--strong-rule);
+  box-shadow: 0 6px 20px rgb(22 58 55 / 6%);
+}
+.focus-num {
+  display: inline-block;
+  margin-bottom: 0.45rem;
+  color: var(--teal);
+  font: 600 1.25rem / 1 var(--serif);
+}
+.focus-card h3 {
+  margin-bottom: 0.5rem;
+  font-size: clamp(1.38rem, 2.1vw, 1.68rem);
+}
+html[lang|="zh"] .focus-card h3 {
+  font-size: clamp(1.2rem, 1.8vw, 1.42rem);
+}
+.focus-card p {
+  margin-bottom: 0.85rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.62;
+}
+.focus-card .text-link {
+  margin-top: auto;
+  font-size: 0.92rem;
+}
+.section-subnote {
+  margin: -0.95rem 0 1.6rem;
+  max-width: 42rem;
+  color: var(--muted);
+}
+@media (max-width: 900px) {
+  .focus-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 580px) {
+  .focus-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* About page: 3 non-overlapping Guiding Pillars + Outdoor Lifestyle split */
+.guides-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.2rem;
+  margin-top: 1.5rem;
+}
+.guide-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.45rem 1.35rem;
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--teal);
+  border-radius: 0.45rem;
+  background: var(--white);
+}
+.guide-card h3 {
+  margin-bottom: 0.6rem;
+  font-size: clamp(1.38rem, 2.1vw, 1.68rem);
+}
+html[lang|="zh"] .guide-card h3 {
+  font-size: clamp(1.18rem, 1.8vw, 1.4rem);
+}
+.guide-card blockquote {
+  margin: 0.8rem 0;
+  padding: 0.55rem 0.85rem;
+  border-inline-start: 2px solid var(--teal);
+  border-radius: 0 0.35rem 0.35rem 0;
+  background: var(--wash);
+  color: var(--heading);
+  font: 600 1.15rem / 1.35 var(--serif);
+}
+html[lang|="zh"] .guide-card blockquote {
+  font-size: 1.04rem;
+  line-height: 1.5;
+}
+.outdoor-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(1.5rem, 5vw, 4rem);
+  align-items: center;
+  padding: clamp(1.4rem, 3.5vw, 2.3rem);
+  border: 1px solid var(--rule);
+  border-radius: 0.5rem;
+  background: var(--warm-wash);
+}
+.outdoor-feature img {
+  height: auto;
+  max-height: 26rem;
+  object-fit: cover;
+  object-position: center 22%;
+  border-radius: 0.4rem;
+  border: 1px solid var(--rule);
+}
+.outdoor-eyebrow {
+  margin: 0 0 0.45rem;
+  color: var(--teal);
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.outdoor-feature h2 {
+  margin-bottom: 0.75rem;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+}
+html[lang|="zh"] .outdoor-feature h2 {
+  font-size: clamp(1.5rem, 2.4vw, 1.95rem);
+}
+@media (max-width: 860px) {
+  .guides-grid,
+  .outdoor-feature {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* How I work: visual breaks — top session split, 3 horizontal tool cards, trauma calm callout, 2-col practice/feedback */
+.work-top-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(1.5rem, 5vw, 3.8rem);
+  align-items: center;
+}
+.work-top-split .work-scene {
+  margin: 0;
+}
+.work-top-split .work-scene img {
+  width: 100%;
+  max-width: 24rem;
+  margin-inline: auto;
+}
+.tools-heading {
+  margin: 2.6rem 0 0.5rem;
+}
+.therapy-examples-grid {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.1rem;
+}
+.therapy-examples-grid li {
+  padding: 1.25rem 1.2rem;
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--teal);
+  border-radius: 0.45rem;
+  background: var(--white);
+}
+.therapy-examples-grid li strong {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: var(--heading);
+  font: 600 1.28rem / 1.25 var(--serif);
+}
+html[lang|="zh"] .therapy-examples-grid li strong {
+  font-size: 1.14rem;
+}
+.trauma-callout {
+  margin-top: 2.4rem;
+  padding: clamp(1.35rem, 3vw, 2rem);
+  border: 1px solid var(--rule);
+  border-inline-start: 4px solid var(--strong-rule);
+  border-radius: 0.45rem;
+  background: var(--warm-wash);
+}
+.trauma-callout h3 {
+  margin: 0 0 0.65rem;
+}
+.work-two-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+.work-info-card {
+  padding: clamp(1.35rem, 3vw, 1.9rem);
+  border: 1px solid var(--rule);
+  border-radius: 0.45rem;
+  background: var(--white);
+}
+.work-info-card h2 {
+  margin-bottom: 0.7rem;
+  font-size: clamp(1.75rem, 2.8vw, 2.25rem);
+}
+html[lang|="zh"] .work-info-card h2 {
+  font-size: clamp(1.45rem, 2.2vw, 1.82rem);
+}
+@media (max-width: 860px) {
+  .work-top-split,
+  .therapy-examples-grid,
+  .work-two-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* === ROUND 6: Moonlit Yellow + Creek Green Accents, Home Trust Proof & Real DSLR Lifestyle Gallery === */
+:root {
+  --moon-soft: #fbf3d4;
+  --moon-wash: #fdfaf0;
+  --moon-border: #e6d596;
+  --moon-btn: #f7ecc2;
+  --moon-btn-hover: #fcf5d8;
+  --moon-kicker-dark: #f5e6ad;
+}
+
+/* Subtle Moonlit Pale-Yellow + Creek-Green pairings on small badges & CTA */
+.audience-badge {
+  background: var(--moon-soft) !important;
+  border: 1px solid var(--moon-border) !important;
+  color: var(--heading) !important;
+  box-shadow: 0 2px 6px rgba(22, 58, 55, 0.05);
+}
+.focus-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.15rem;
+  height: 1.75rem;
+  padding: 0 0.55rem;
+  margin-bottom: 0.65rem;
+  border-radius: 999px;
+  background: var(--moon-soft);
+  border: 1px solid var(--moon-border);
+  color: var(--heading);
+  font: 700 0.88rem / 1 var(--sans);
+  letter-spacing: 0.03em;
+}
+.step-num {
+  background: var(--moon-soft) !important;
+  border: 1px solid var(--moon-border) !important;
+  color: var(--heading) !important;
+}
+.step-tag {
+  background: var(--moon-soft) !important;
+  border: 1px solid var(--moon-border) !important;
+  color: var(--heading) !important;
+}
+.section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.65rem;
+  padding: 0.28rem 0.72rem;
+  border-radius: 999px;
+  background: var(--moon-soft);
+  border: 1px solid var(--moon-border);
+  color: var(--heading);
+  font: 600 0.8rem / 1.2 var(--sans);
+  letter-spacing: 0.03em;
+}
+.section-kicker::before {
+  content: "";
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background: var(--teal);
+}
+.trauma-callout,
+.prep-card {
+  background: linear-gradient(135deg, var(--moon-wash) 0%, #f3f8f6 100%) !important;
+  border-color: #dfd8be !important;
+}
+.trauma-callout {
+  border-inline-start: 4px solid var(--teal) !important;
+}
+
+/* Airy, Low-Pressure Seafoam-Mist Primary CTA across Invitation & Sitewide */
+.invitation .btn-primary {
+  background: #d5e8df;
+  color: var(--heading);
+  border-color: #abcbb9;
+  font-weight: 650;
+  box-shadow: 0 3px 10px rgba(35, 66, 59, 0.06);
+}
+.invitation .btn-primary:hover {
+  background: #c5ded3;
+  border-color: #92b9a5;
+  color: #19332d;
+}
+
+/* Homepage #meet-lu: Integrated 1,300+ / 150+ / 200+ Stat Blocks + Education & Registration Proof */
+.home-proof-grid {
+  margin-top: 2rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--rule);
+  display: grid;
+  gap: 1.25rem;
+}
+.home-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+}
+.home-metric-card {
+  padding: 1.15rem 1.2rem;
+  border-radius: 0.5rem;
+  background: var(--white);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--moon-border);
+  box-shadow: 0 4px 14px rgba(22, 58, 55, 0.04);
+}
+.home-metric-num {
+  display: inline-block;
+  margin-bottom: 0.3rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 0.3rem;
+  background: var(--moon-soft);
+  color: var(--heading);
+  font: 600 clamp(1.65rem, 2.6vw, 2.15rem) / 1.1 var(--serif);
+}
+.home-metric-label {
+  display: block;
+  color: var(--heading);
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.35;
+}
+.home-metric-sub {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--muted);
+  font-size: 0.83rem;
+  line-height: 1.4;
+}
+.home-edu-box {
+  padding: 1.25rem 1.4rem;
+  border-radius: 0.5rem;
+  background: var(--white);
+  border: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem 1.6rem;
+}
+.home-edu-item strong {
+  display: block;
+  color: var(--heading);
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.home-edu-item > span {
+  display: block;
+  margin-top: 0.15rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+/* About page: Real DSLR 4-photo Lifestyle Gallery placed after Education & Training */
+.life-gallery-head {
+  max-width: 44rem;
+  margin-bottom: 1.6rem;
+}
+.life-gallery-head h2 {
+  margin-bottom: 0.65rem;
+}
+.life-mosaic {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.15rem;
+}
+.life-card {
+  margin: 0;
+  background: var(--white);
+  border: 1px solid var(--rule);
+  border-radius: 0.55rem;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(22, 58, 55, 0.04);
+  display: flex;
+  flex-direction: column;
+}
+.life-card--wide {
+  grid-column: span 7;
+}
+.life-card--narrow {
+  grid-column: span 5;
+}
+.life-card--half {
+  grid-column: span 6;
+}
+.life-card img {
+  width: 100%;
+  height: 19.5rem;
+  object-fit: cover;
+  display: block;
+}
+.life-card--wide img {
+  object-position: center 32%;
+}
+.life-card--narrow img {
+  object-position: center 28%;
+}
+.life-card figcaption {
+  padding: 0.78rem 1rem;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.45;
+  background: var(--white);
+  border-top: 1px solid var(--rule);
+}
+.life-gallery-foot {
+  margin-top: 1.35rem;
+}
+
+@media (max-width: 860px) {
+  .home-metrics,
+  .home-edu-box {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .life-card--wide,
+  .life-card--narrow,
+  .life-card--half {
+    grid-column: span 12;
+  }
+  .life-card img {
+    height: 15.5rem;
+  }
+}
+
+/* === Round 7: Clean Slate-Blue Eyebrow/Link Accent & Uncropped 2x2 Lifestyle Gallery === */
+:root {
+  --clean-accent: #2b5f7a;
+  --clean-accent-hover: #1c4459;
+  --clean-accent-soft: #f2f7fa;
+  --clean-accent-border: #c9dce7;
+}
+
+/* Clean, crisp editorial Lake-Superior slate-blue on eyebrows & inline action links */
+.hero-eyebrow,
+.moonlit-essay-eyebrow,
+.outdoor-eyebrow {
+  color: var(--clean-accent) !important;
+  font-weight: 600;
+  letter-spacing: 0.045em;
+}
+.hero-eyebrow {
+  display: inline-block;
+  padding: 0.28rem 0.85rem;
+  border-radius: 999px;
+  background: var(--clean-accent-soft);
+  border: 1px solid var(--clean-accent-border);
+  margin-bottom: 0.9rem;
+}
+.start-eyebrow {
+  color: var(--clean-accent) !important;
+  border-color: var(--clean-accent-border) !important;
+  background: var(--clean-accent-soft) !important;
+}
+.text-link,
+.service-details summary,
+.support-details summary,
+.step-more summary,
+.language-switch a {
+  color: var(--clean-accent) !important;
+  text-decoration-color: rgba(43, 95, 122, 0.36);
+  text-underline-offset: 0.22em;
+  transition: color 0.16s ease, text-decoration-color 0.16s ease;
+}
+.text-link:hover,
+.service-details summary:hover,
+.support-details summary:hover,
+.step-more summary:hover,
+.language-switch a:hover {
+  color: var(--clean-accent-hover) !important;
+  text-decoration-color: var(--clean-accent-hover);
+}
+.home-hero h1 em {
+  color: #24576e;
+}
+
+/* Uncropped 2x2 4:3 Lifestyle Gallery: ZERO top/bottom/face/scenery chopping */
+.life-mosaic {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 1.35rem !important;
+  align-items: start;
+}
+.life-card,
+.life-card--wide,
+.life-card--narrow,
+.life-card--half {
+  grid-column: span 1 !important;
+}
+.life-card img {
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 4 / 3;
+  object-fit: contain !important;
+  object-position: center center !important;
+  background: #f4f7f6;
+  display: block;
+}
+@media (max-width: 780px) {
+  .life-mosaic {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .life-card img {
+    height: auto !important;
+  }
+}
+
+/* === Round 8: Editorial Scenic Photo Dividers === */
+.scenic-divider-wrap {
+  padding-block: clamp(0.6rem, 1.8vw, 1.35rem) clamp(1.4rem, 2.8vw, 2.2rem);
+}
+.scenic-divider {
+  max-width: 62rem;
+  margin-inline: auto;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  background: var(--white);
+  box-shadow: 0 8px 24px rgba(22, 58, 55, 0.045);
+}
+.scenic-divider img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.scenic-divider figcaption {
+  padding: 0.65rem 1.05rem;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--muted);
+  background: var(--paper);
+  border-top: 1px solid var(--rule);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.scenic-divider figcaption::before {
+  content: "";
+  width: 0.38rem;
+  height: 0.38rem;
+  border-radius: 50%;
+  background: var(--clean-accent);
+  flex: none;
+}
+
+/* === Round 10: Fresh Botanical Palette Polish, Hero Photo Credit, Cognitive-Rest Support Cards & Collapsible About Pillars === */
+
+/* #1 Home Hero subtle photo credit caption */
+.home-art figcaption {
+  padding: 0.52rem 0.95rem;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--muted);
+  background: var(--paper);
+  border-top: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.35rem 1rem;
+}
+.home-art .photo-credit {
+  color: var(--clean-accent);
+  font-weight: 500;
+  font-size: 0.78rem;
+  letter-spacing: 0.015em;
+}
+
+/* #4 Homepage #support ("What I can help with"): Cognitive-rest layout + crisp colour-paired chips + one-glance scannability */
+#support {
+  background: linear-gradient(180deg, #faf8f2 0%, var(--paper) 100%);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+#support .focus-grid {
+  gap: 1.3rem;
+}
+#support .focus-card {
+  padding: 1.45rem 1.4rem 1.25rem;
+  border: 1px solid #e3e8e2;
+  border-top: 3px solid var(--teal);
+  background: var(--white);
+  box-shadow: 0 5px 18px rgba(35, 66, 59, 0.035);
+}
+#support .focus-card:nth-child(even) {
+  border-top-color: var(--clean-accent);
+}
+.focus-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 0.55rem;
+  margin-bottom: 0.65rem;
+}
+.focus-card-top .focus-num {
+  margin-bottom: 0;
+}
+.focus-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.62rem;
+  border-radius: 999px;
+  background: var(--clean-accent-soft);
+  border: 1px solid var(--clean-accent-border);
+  color: var(--clean-accent);
+  font-size: 0.76rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+}
+#support .focus-card:nth-child(odd) .focus-chip {
+  background: var(--wash);
+  border-color: var(--rule);
+  color: var(--teal);
+}
+#support .focus-card h3 {
+  color: var(--heading);
+  margin-bottom: 0.42rem;
+}
+#support .focus-card p {
+  font-size: 0.935rem;
+  line-height: 1.56;
+  color: var(--ink);
+  opacity: 0.88;
+}
+
+/* #6 & #10 Clean normal-sized, warm-ink intro copy inside Meet Lu & About Bio (no washed-out oversized grey .lede) */
+.meet-intro p,
+.about-bio p {
+  color: var(--ink);
+  font-size: 1.015rem;
+  line-height: 1.72;
+}
+.meet-closing-highlight {
+  margin-top: 0.85rem;
+  padding-inline-start: 0.85rem;
+  border-inline-start: 2px solid var(--teal);
+  color: var(--heading) !important;
+  font-family: var(--serif);
+  font-size: clamp(1.22rem, 1.85vw, 1.42rem) !important;
+  font-weight: 600;
+  line-height: 1.38 !important;
+}
+html[lang|="zh"] .meet-closing-highlight {
+  font-size: clamp(1.08rem, 1.55vw, 1.22rem) !important;
+  line-height: 1.58 !important;
+}
+
+/* #8 Uniform 3-card alignment for 1,300+ / 150+ / 200+ metrics & 5-item separated credentials box */
+.home-metric-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.metrics > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+  padding: 1.25rem 0.5rem;
+}
+.metrics dd {
+  order: -1;
+  margin: 0;
+  color: var(--teal);
+  font: 600 clamp(2.15rem, 3.6vw, 3.1rem) / 1 var(--serif);
+}
+.metrics dt {
+  color: var(--heading);
+  font-weight: 700;
+  font-size: 0.98rem;
+  line-height: 1.4;
+}
+.metrics .metric-detail {
+  display: block;
+  margin-top: 0.18rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+/* #11 About Page ("From Guangzhou to Thunder Bay"): ADHD & Parent-Friendly Collapsible Accordions */
+.pillars-stack {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1.35rem;
+  max-width: 54rem;
+}
+.pillar-accordion {
+  border: 1px solid var(--rule);
+  border-inline-start: 4px solid var(--teal);
+  border-radius: 0.48rem;
+  background: var(--white);
+  box-shadow: 0 4px 14px rgba(35, 66, 59, 0.03);
+  overflow: hidden;
+}
+.pillar-accordion:nth-child(2) {
+  border-inline-start-color: var(--clean-accent);
+}
+.pillar-accordion summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem 1.35rem;
+  cursor: pointer;
+  list-style: none;
+  text-decoration: none !important;
+}
+.pillar-accordion summary:hover {
+  background: var(--wash);
+  text-decoration: none !important;
+}
+.pillar-summary-main {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+}
+.pillar-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--teal);
+  letter-spacing: 0.03em;
+}
+.pillar-accordion:nth-child(2) .pillar-eyebrow {
+  color: var(--clean-accent);
+}
+.pillar-summary-title {
+  color: var(--heading);
+  font-family: var(--serif);
+  font-size: clamp(1.32rem, 2.05vw, 1.62rem);
+  font-weight: 600;
+  line-height: 1.22;
+}
+html[lang|="zh"] .pillar-summary-title {
+  font-size: clamp(1.15rem, 1.75vw, 1.36rem);
+  line-height: 1.38;
+}
+.pillar-summary-takeaway {
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 450;
+  line-height: 1.5;
+}
+.pillar-toggle-pill {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: var(--moon-soft);
+  border: 1px solid var(--moon-border);
+  color: var(--heading);
+  font-size: 0.8rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.pillar-accordion:not([open]) .when-open,
+.pillar-accordion[open] .when-closed {
+  display: none;
+}
+.pillar-body {
+  padding: 0 1.35rem 1.25rem;
+  border-top: 1px solid var(--rule);
+  padding-top: 1rem;
+  color: var(--ink);
+}
+.pillar-body blockquote {
+  margin: 0.75rem 0;
+  padding: 0.6rem 0.9rem;
+  border-inline-start: 2px solid var(--teal);
+  border-radius: 0 0.35rem 0.35rem 0;
+  background: var(--wash);
+  color: var(--heading);
+  font: 600 1.15rem / 1.38 var(--serif);
+}
+html[lang|="zh"] .pillar-body blockquote {
+  font-size: 1.04rem;
+  line-height: 1.55;
+}
+/* #2 Spacious, Gentle Editorial Transition Buffer into "Outside the therapy room" (#outside-therapy) */
+#outside-therapy {
+  padding-top: clamp(4.8rem, 8.5vw, 7rem);
+  padding-bottom: clamp(4rem, 7vw, 5.8rem);
+  background: linear-gradient(180deg, var(--wash) 0%, #f8f6ef 26%, var(--paper) 100%);
+}
+.outside-transition-bridge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 38rem;
+  margin: 0 auto clamp(2.8rem, 5vw, 4rem);
+}
+.outside-bridge-line {
+  width: 1px;
+  height: 3.1rem;
+  background: linear-gradient(180deg, var(--strong-rule) 0%, var(--teal) 100%);
+  margin-bottom: 1.15rem;
+}
+.outside-bridge-quote {
+  margin: 0;
+  color: var(--teal);
+  font-family: var(--serif);
+  font-size: clamp(1.32rem, 2.2vw, 1.68rem);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.42;
+}
+html[lang|="zh"] .outside-bridge-quote {
+  font-style: normal;
+  font-size: clamp(1.14rem, 1.85vw, 1.38rem);
+  line-height: 1.62;
+  letter-spacing: 0.03em;
+}
+#outside-therapy .life-gallery-head {
+  max-width: 46rem;
+  margin: 0 auto 2.25rem;
+  text-align: center;
+}
+#outside-therapy .life-gallery-head h2 {
+  font-size: clamp(2.15rem, 3.6vw, 3rem);
+  margin-bottom: 0.85rem;
+}
+html[lang|="zh"] #outside-therapy .life-gallery-head h2 {
+  font-size: clamp(1.82rem, 3.1vw, 2.45rem);
+}
+#outside-therapy .life-mosaic {
+  gap: 1.75rem !important;
+}
+#outside-therapy .life-gallery-foot {
+  margin-top: 1.85rem;
+  text-align: center;
+}
+@media (max-width: 640px) {
+  .pillar-accordion summary {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.65rem;
+  }
+}
+
+
+
+/* ==========================================================================
+   HARMONIZED WARM OAT + MINERAL LAKE AQUA PALETTE (?rev=36)
+   - Step 1: Grounded Mineral/Lake Aqua-Teal (#2B7A88 CTA / #FAF8F4 text / #21626E hover / #E3EFF0 soft mist aqua)
+   - Step 2: Unburdened Portrait Frame (no cold blue border or geometric block; 1px warm #E2D9C8 + soft warm shadow + #E3EFF0 badge)
+   - Step 3: Eliminate cold #FFFFFF -> Silk Warm White (#FDFCFA) across all cards & surfaces
+   ========================================================================== */
+:root {
+  --paper: #faf8f4;
+  --white: #fdfcfa;
+  --wash: #f4efe6;
+  --warm-wash: #efe8dc;
+  --heading: #2b2825;
+  --ink: #3b3733;
+  --muted: #69625a;
+  --teal: #2b7a88;
+  --deep: #21626e;
+  --rule: #e2d9c8;
+  --strong-rule: #cbbba4;
+
+  --moon-soft: #e3eff0;
+  --moon-wash: #f4efe6;
+  --moon-border: #c5d9dc;
+  --moon-btn: #2b7a88;
+  --moon-btn-hover: #21626e;
+  --moon-kicker-dark: #e3eff0;
+
+  --clean-accent: #2b7a88;
+  --clean-accent-hover: #21626e;
+  --clean-accent-soft: #e3eff0;
+  --clean-accent-border: #c5d9dc;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* Soft Mist-Aqua (#E3EFF0) for subtle accents, icons, and blockquotes */
+.glance-icon,
+.audience-badge,
+.focus-num,
+.step-num {
+  color: #2b7a88;
+}
+
+.audience-badge {
+  background: #e3eff0;
+  border: 1px solid #c5d9dc;
+}
+
+.focus-chip,
+.step-tag,
+.pillar-toggle-pill {
+  background: #f3ede2;
+  border: 1px solid #dfd4c2;
+  color: #4a433b;
+}
+
+blockquote {
+  border-inline-start: 3px solid #2b7a88;
+  background: #e3eff0;
+}
+
+/* 25% Warm Oat / Soft Camel Transition Sections */
+.section-oat,
+#meet-lu {
+  background: linear-gradient(180deg, #f4efe6 0%, #efe8dc 100%);
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+/* Step 2: Unburdened Portrait Frame — remove blue border & geometric block, use 1px #E2D9C8 + soft warm shadow */
+.portrait-frame-wrap {
+  position: relative;
+  display: block;
+  margin: 0;
+  width: 100%;
+}
+
+.about-intro .portrait-frame-wrap {
+  width: min(100%, 21rem);
+}
+
+.portrait-frame-wrap::before {
+  display: none;
+}
+
+.portrait-frame-wrap .therapist-portrait {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border-radius: 12px;
+  border: 1px solid #e2d9c8;
+  box-shadow: 0 12px 30px rgba(43, 40, 37, 0.08);
+}
+
+.portrait-aqua-badge {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.34rem 0.76rem;
+  border-radius: 999px;
+  background: rgba(227, 239, 240, 0.95);
+  border: 1px solid #c5d9dc;
+  color: #1f4f59;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  box-shadow: 0 4px 12px rgba(43, 40, 37, 0.08);
+  backdrop-filter: blur(6px);
+}
+
+.portrait-aqua-badge::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2b7a88;
+  flex-shrink: 0;
+}
+
+/* Step 3: Silk Warm White (#FDFCFA) across all cards (zero cold #FFFFFF disconnect) */
+.audience-grid article,
+.focus-card,
+.home-metric-card,
+.home-edu-box,
+.credential-card,
+.pillar-accordion,
+.work-info-card,
+.step-card,
+.prep-card,
+.policy-card,
+#youth-and-parents .youth-note {
+  background: #fdfcfa !important;
+  border-color: #e2d9c8;
+}
+
+#youth-and-parents .youth-note {
+  border: 1px solid #e2d9c8;
+  border-top: 3px solid #2b7a88;
+  border-radius: 12px;
+  padding: 1.5rem 1.6rem;
+  box-shadow: 0 4px 14px rgba(43, 40, 37, 0.04);
+}
+
+/* Page Responsibility Kicker in Mist-Aqua (#E3EFF0) */
+.page-role-kicker {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #1f5560;
+  background: #e3eff0;
+  border: 1px solid #c5d9dc;
+  padding: 0.22rem 0.7rem;
+  border-radius: 999px;
+  margin-bottom: 0.65rem;
+}
+
+/* ADHD 4-Pillar Grid */
+.adhd-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.85rem;
+  margin: 1rem 0 1.15rem;
+}
+
+.adhd-pillar-item {
+  background: #faf7f1;
+  border: 1px solid #e2d9c8;
+  border-left: 3px solid #2b7a88;
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+}
+
+.adhd-pillar-item strong {
+  display: block;
+  color: var(--heading);
+  font-size: 0.95rem;
+  margin-bottom: 0.28rem;
+}
+
+.adhd-pillar-item p {
+  margin: 0 !important;
+  font-size: 0.90rem;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+/* Scope of practice callout */
+.scope-callout {
+  margin-top: 2rem;
+  padding: 1.35rem 1.55rem;
+  background: #f4efe6;
+  border: 1px solid #dfd5c5;
+  border-left: 4px solid #2b7a88;
+  border-radius: 12px;
+}
+
+.scope-callout h3 {
+  margin: 0 0 0.45rem;
+  font-size: 1.08rem;
+  color: var(--heading);
+}
+
+.scope-callout p {
+  margin: 0.35rem 0 0;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+/* Standalone Privacy Policy page */
+.policy-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  max-width: 820px;
+}
+
+.policy-card {
+  background: #fdfcfa;
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  padding: 1.4rem 1.6rem;
+}
+
+.policy-card h2 {
+  font-size: 1.22rem;
+  margin: 0 0 0.55rem;
+  color: var(--heading);
+}
+
+.policy-card p,
+.policy-card li {
+  font-size: 0.97rem;
+  line-height: 1.68;
+  color: var(--ink);
+}
+
+.policy-card ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.25rem;
+}
+
+
+/* Clear Section Heading & New-Line Bulleted List for Clinical Metrics */
+.proof-subhead {
+  grid-column: 1 / -1;
+  margin: 0 0 0.35rem;
+  font-size: 1.18rem;
+  color: var(--heading);
+}
+
+.home-metric-label {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--heading);
+  font-weight: 700;
+  font-size: 1.0rem;
+  line-height: 1.38;
+}
+
+.metric-bullets {
+  margin: 0.55rem 0 0;
+  padding: 0.5rem 0 0 1.15rem;
+  border-top: 1px dashed var(--rule);
+  list-style: disc;
+}
+
+.metric-bullets li {
+  color: var(--muted);
+  font-size: 0.90rem;
+  line-height: 1.48;
+}
+
+.metric-bullets li::marker {
+  color: #2b7a88;
+}
+
+
+/* Prevent parenthetical terms from splitting across lines & format English subtitle cleanly */
+.nowrap {
+  white-space: nowrap;
+}
+
+.edu-en-sub {
+  display: block;
+  margin-top: 0.14rem;
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.38;
+}
+
+#youth-and-parents .youth-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1.15rem;
+  margin-top: auto;
+  padding-top: 0.85rem;
+}
+
+
+/* Interactive highlight & feedback for #contact email card */
+@keyframes contactCardPulse {
+  0% { box-shadow: 0 0 0 0 rgba(43, 122, 136, 0.45); border-color: #2b7a88; }
+  50% { box-shadow: 0 0 0 8px rgba(43, 122, 136, 0.14); border-color: #2b7a88; }
+  100% { box-shadow: 0 8px 24px rgba(43, 40, 37, 0.05); border-color: #e2d9c8; }
+}
+
+.prep-card.is-highlighted {
+  animation: contactCardPulse 1.8s ease-out;
+}
+
+#contact-title:focus {
+  outline: 3px solid #286e64;
+  outline-offset: 4px;
+  border-radius: 0.15rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .prep-card.is-highlighted {
+    animation: none;
+  }
+}
+
+.email-status-banner.is-visible {
+  margin-top: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.4rem;
+  background: #e3eff0;
+  border: 1px solid #c5d9dc;
+  color: #1e2524;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+
+/* Round 49 Consensus Refinements: Hero identity, 4-category credentials, Formulation box, Referral note */
+.hero-identity-line {
+  margin: 0.55rem 0 0;
+  font-size: 0.96rem;
+  color: var(--heading);
+  letter-spacing: 0.01em;
+}
+
+.meet-credential-sub {
+  margin: -0.25rem 0 0.85rem;
+  font-size: 0.94rem;
+  color: #2b7a88;
+}
+
+.credentials-four-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+@media (max-width: 780px) {
+  .credentials-four-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.cred-category-card {
+  padding: 1.35rem 1.45rem;
+  border-radius: 0.55rem;
+  background: #fdfcfa;
+  border: 1px solid #e2d9c8;
+  box-shadow: 0 6px 18px rgba(43, 40, 37, 0.04);
+}
+
+.cred-category-card h3 {
+  margin: 0 0 0.85rem;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--rule);
+  font-size: 1.12rem;
+  color: var(--heading);
+}
+
+.cred-category-card .training-list {
+  margin: 0;
+}
+
+.cred-category-card .training-list li > span + span {
+  margin-top: 0.16rem;
+}
+
+.cred-split-subgroups {
+  display: grid;
+  gap: 0.95rem;
+}
+
+.cred-subgroup h4 {
+  margin: 0 0 0.35rem;
+  font: 700 0.84rem / 1.35 var(--sans);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--teal);
+}
+
+html[lang|="zh"] .cred-subgroup h4 {
+  font-size: 0.88rem;
+  letter-spacing: 0.02em;
+}
+
+.cred-subgroup .training-list li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0.2rem;
+}
+
+.formulation-box {
+  margin-top: 1.4rem;
+  padding: 1.35rem 1.5rem;
+  border-radius: 0.55rem;
+  background: #fdfcfa;
+  border: 1px solid #e2d9c8;
+  border-left: 3px solid #2b7a88;
+  max-width: 52rem;
+}
+
+.formulation-box h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.3rem;
+}
+
+.formulation-box p {
+  margin: 0.45rem 0 0;
+}
+
+.exploratory-note {
+  margin: 1rem 0 1.4rem;
+  padding: 0.9rem 1.15rem;
+  border-radius: 0.45rem;
+  background: #e3eff0;
+  border: 1px solid #c5d9dc;
+  color: var(--ink);
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+.clinical-bridge-list {
+  margin: 0.55rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.clinical-bridge-list li {
+  margin-bottom: 0.45rem;
+  line-height: 1.55;
+}
+
+.referral-note-box {
+  margin-top: 1rem;
+  padding: 0.9rem 1.05rem;
+  border-radius: 0.45rem;
+  background: #f4efe6;
+  border: 1px solid #e2d9c8;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.referral-note-box strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--heading);
+}
+
+.referral-note-box p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* Homepage restructure: quieter story close, compact caregiver link, and clear first-step fees */
+.home-story-close {
+  margin-top: 1.2rem !important;
+  padding-top: 0.95rem;
+  border-top: 1px solid var(--rule);
+  color: var(--heading);
+  font-family: var(--serif);
+  font-size: clamp(1.2rem, 2vw, 1.45rem);
+  font-weight: 600;
+  line-height: 1.4;
+}
+html[lang|="zh"] .home-story-close {
+  font-size: 1.12rem;
+  line-height: 1.6;
+}
+
+.home-metrics--two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.home-caregiver-callout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-top: 1.35rem;
+  padding: 1.15rem 1.35rem;
+  border: 1px solid var(--rule);
+  border-inline-start: 3px solid var(--teal);
+  border-radius: 0.4rem;
+  background: var(--white);
+}
+.home-caregiver-callout h3 {
+  margin-bottom: 0.35rem;
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
+}
+.home-caregiver-callout p {
+  max-width: 48rem;
+  margin: 0;
+  color: var(--muted);
+}
+.home-caregiver-callout .btn {
+  flex: none;
+}
+
+.home-step-intro {
+  max-width: 46rem !important;
+  margin: 0 auto 1.2rem !important;
+}
+.home-fee-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  max-width: 48rem;
+  margin: 1.2rem auto 1.45rem;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+.home-fee-card {
+  padding: 1.05rem 1.2rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.4rem;
+  background: rgba(255, 255, 255, 0.78);
+}
+.home-fee-amount {
+  display: block;
+  margin-bottom: 0.28rem;
+  color: var(--heading);
+  font: 600 clamp(1.75rem, 3.1vw, 2.3rem) / 1.1 var(--serif);
+}
+.home-fee-card p.home-fee-label {
+  max-width: none;
+  margin: 0;
+  color: var(--ink);
+  font-weight: 650;
+  line-height: 1.45;
+}
+@media (max-width: 860px) {
+  .home-metrics--two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .home-caregiver-callout {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .home-fee-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 520px) {
+  .home-metrics--two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.home-areas-link { display: inline-block; margin-top: 1.05rem; }
+
+/* How I work: varied reading rhythm, experiential examples, relational pace and ORS/SRS cards */
+.work-section-intro {
+  max-width: 55rem;
+  margin-bottom: 1.35rem;
+}
+.work-section-intro h2 {
+  margin-bottom: 0.8rem;
+}
+.work-section-intro .lede {
+  max-width: 48rem;
+  margin-top: 0.8rem;
+}
+.therapy-examples-grid li p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.96rem;
+  line-height: 1.62;
+}
+.work-vignette-caption {
+  margin: 1.25rem 0 0;
+  color: var(--heading);
+  text-align: center;
+  font: 600 clamp(1.45rem, 2.7vw, 2rem) / 1.2 var(--serif);
+}
+.work-meaning-copy {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem clamp(1.3rem, 4vw, 3rem);
+  max-width: 68rem;
+  margin: 1.6rem auto 0;
+}
+.work-meaning-copy p {
+  margin: 0;
+}
+.work-meaning-copy .work-method-note {
+  grid-column: 1 / -1;
+  max-width: 62rem;
+  margin-top: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+.work-session-copy h2 {
+  margin-bottom: 0.9rem;
+}
+.work-pace-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  gap: clamp(1.4rem, 5vw, 4rem);
+  align-items: start;
+}
+.work-pace-copy {
+  max-width: 47rem;
+}
+.work-relationship-quote {
+  margin: 1.25rem 0 0;
+  padding: 1.15rem 1.35rem;
+  border-inline-start: 3px solid var(--teal);
+  background: rgba(255, 255, 255, 0.62);
+  color: var(--heading);
+  font: 600 clamp(1.25rem, 2.2vw, 1.65rem) / 1.38 var(--serif);
+}
+.work-feedback-intro {
+  max-width: 58rem;
+}
+.work-feedback-intro h2 {
+  margin-bottom: 0.8rem;
+}
+.feedback-measures {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+  max-width: 60rem;
+  margin: 1.5rem 0;
+}
+.feedback-measure-card {
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  border: 1px solid var(--rule);
+  border-top: 3px solid var(--teal);
+  border-radius: 0.45rem;
+  background: var(--white);
+}
+.feedback-measure-card:nth-child(2) {
+  border-top-color: var(--clean-accent);
+}
+.feedback-code {
+  display: inline-block;
+  margin-bottom: 0.45rem;
+  color: var(--teal);
+  font: 600 1.12rem / 1 var(--serif);
+  letter-spacing: 0.06em;
+}
+.feedback-measure-card h3 {
+  margin-bottom: 0.5rem;
+  font-size: clamp(1.3rem, 2.1vw, 1.65rem);
+}
+html[lang|="zh"] .feedback-measure-card h3 {
+  font-size: clamp(1.2rem, 1.9vw, 1.5rem);
+}
+.feedback-measure-card p,
+.work-feedback-close {
+  margin: 0;
+  color: var(--muted);
+}
+.work-feedback-close {
+  max-width: 57rem;
+}
+@media (max-width: 760px) {
+  .work-meaning-copy,
+  .work-pace-layout,
+  .feedback-measures {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .work-meaning-copy .work-method-note {
+    grid-column: auto;
+  }
+}

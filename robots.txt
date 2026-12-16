@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://moonlitcreekpsychotherapy.surge.sh/sitemap.xml
