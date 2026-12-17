@@ -30,10 +30,10 @@ function fallbackCopy(text) {
 const sharedLanguageAnchors = {
   "/index.html": new Set(["a-place-to-begin", "audiences-title", "for-parents", "home-hero", "home-title", "how-we-can-work", "how-we-title", "main", "meet-lu", "meet-lu-title", "in-home", "site-navigation", "support", "support-adhd", "support-anxiety", "support-growth", "support-relationships", "support-school", "support-title", "support-trauma", "taking-first-step-title", "taking-the-first-step"]),
   "/about.html": new Set(["about-title", "clinical-hours-title", "guiding-principles", "main", "outside-therapy", "outside-title", "site-navigation", "training"]),
-  "/working-together.html": new Set(["approach", "areas", "areas-title", "beyond-sessions", "beyond-sessions-title", "begin-title", "feedback", "feedback-title", "finding-a-place", "main", "making-sense", "making-sense-title", "page-title", "practice", "practice-title", "sessions", "sessions-title", "site-navigation"]),
+  "/working-together.html": new Set(["approach", "beyond-sessions", "beyond-sessions-title", "begin-title", "feedback", "feedback-title", "finding-a-place", "main", "making-sense", "making-sense-title", "page-title", "practice", "practice-title", "sessions", "sessions-title", "site-navigation"]),
   "/areas-of-practice.html": new Set(["adhd", "anxiety", "areas", "areas-meadow-break", "growth", "main", "ocd", "relationships", "school", "school-attendance", "services", "site-navigation", "trauma"]),
   "/moonlit-creek.html": new Set(["main", "moonlit-story-title", "site-navigation"]),
-  "/get-started.html": new Set(["adults", "availability", "cancellations", "care-path", "consultation", "contact", "contact-title", "fees", "hours", "main", "path-title", "prep-result", "prepare", "privacy", "site-navigation", "start", "start-calm-break", "urgent-support", "young-people"]),
+  "/get-started.html": new Set(["in-home", "adults", "availability", "cancellations", "care-path", "consultation", "contact", "contact-title", "fees", "hours", "main", "path-title", "prep-result", "prepare", "privacy", "site-navigation", "start", "start-calm-break", "urgent-support", "young-people"]),
   "/privacy.html": new Set(["main", "site-navigation"]),
 };
 
