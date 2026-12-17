@@ -28,7 +28,7 @@ function fallbackCopy(text) {
 }
 
 const sharedLanguageAnchors = {
-  "/index.html": new Set(["a-place-to-begin", "audiences-title", "for-parents", "for-young-people", "home-hero", "home-title", "how-we-can-work", "how-we-title", "main", "meet-lu", "meet-lu-title", "place-to-begin-title", "site-navigation", "support", "support-adhd", "support-anxiety", "support-growth", "support-relationships", "support-school", "support-title", "support-trauma", "taking-first-step-title", "taking-the-first-step", "youth-and-parents", "youth-parent-title"]),
+  "/index.html": new Set(["a-place-to-begin", "audiences-title", "for-parents", "home-hero", "home-title", "how-we-can-work", "how-we-title", "main", "meet-lu", "meet-lu-title", "in-home", "site-navigation", "support", "support-adhd", "support-anxiety", "support-growth", "support-relationships", "support-school", "support-title", "support-trauma", "taking-first-step-title", "taking-the-first-step"]),
   "/about.html": new Set(["about-title", "clinical-hours-title", "guiding-principles", "main", "outside-therapy", "outside-title", "site-navigation", "training"]),
   "/working-together.html": new Set(["approach", "areas", "areas-title", "beyond-sessions", "beyond-sessions-title", "begin-title", "feedback", "feedback-title", "finding-a-place", "main", "making-sense", "making-sense-title", "page-title", "practice", "practice-title", "sessions", "sessions-title", "site-navigation"]),
   "/areas-of-practice.html": new Set(["adhd", "anxiety", "areas", "areas-meadow-break", "growth", "main", "ocd", "relationships", "school", "school-attendance", "services", "site-navigation", "trauma"]),
